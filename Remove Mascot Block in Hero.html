@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Communication Final Boss — Level Up Your Communication Skills!</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (friendly display) & Plus Jakarta Sans / Inter (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: '#A8B5A0',
+            pastelPink: '#F4C6D0',
+            butterYellow: '#FFF1B8',
+            softWhite: '#FFFEFA',
+            darkGreen: '#3F5145',
+            softSage: '#E5EBE1',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(63, 81, 69, 0.14)',
+            card: '0 14px 34px -12px rgba(63, 81, 69, 0.12)',
+            float: '0 18px 40px -10px rgba(244, 198, 208, 0.55)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base styling & soft botanical background */
+    body {
+      background-color: #FFFEFA;
+      color: #3F5145;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    /* Subtle floating animations for frangipani & mascot */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    @keyframes spinGentle {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 6.5s ease-in-out 1.4s infinite;
+    }
+
+    .animate-spin-gentle {
+      animation: spinGentle 36s linear infinite;
+    }
+
+    /* Smooth card hover elevation */
+    .media-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .media-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px -14px rgba(63, 81, 69, 0.18);
+    }
+
+    /* Custom scrollbar for mobile nav / embed containers */
+    .embed-frame {
+      width: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background-color: rgba(63, 81, 69, 0.55);
+      backdrop-filter: blur(5px);
+    }
+
+    /* Editorial mascot framing (uses original maskot com.jpeg without redrawing) */
+    .mascot-stage {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255, 241, 184, 0.85) 0%, rgba(255, 241, 184, 0) 42%),
+        radial-gradient(circle at 18% 85%, rgba(244, 198, 208, 0.75) 0%, rgba(244, 198, 208, 0) 48%),
+        linear-gradient(155deg, #E5EBE1 0%, #FFFEFA 60%, #F4C6D0 135%);
+    }
+
+    .mascot-cutout-frame {
+      filter: drop-shadow(0 14px 22px rgba(63, 81, 69, 0.16));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), object-position 0.35s ease;
+    }
+
+    .mascot-cutout-frame:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+  </style>
+</head>
+
+<body class="bg-softWhite text-darkGreen antialiased selection:bg-pastelPink selection:text-darkGreen">
+
+  <!-- =========================================================
+       HEADER / NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-sage/95 backdrop-blur-md border-b border-softSage shadow-soft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <!-- Brand Logo & Name -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-12 h-12 rounded-2xl bg-softWhite flex items-center justify-center shadow-sm border-2 border-butterYellow group-hover:scale-105 transition-transform">
+            <!-- Speech Bubble + Sparkle SVG Logo -->
+            <svg class="w-7 h-7 text-darkGreen" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path
+                d="M7 9.5C7 7.01472 9.01472 5 11.5 5H24.5C26.9853 5 29 7.01472 29 9.5V19.5C29 21.9853 26.9853 24 24.5 24H15.2L9.8 29.2C9.18 29.8 8.15 29.36 8.15 28.5V24H11.5C9.01472 24 7 21.9853 7 19.5V9.5Z"
+                fill="#F4C6D0"
+                stroke="#3F5145"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <circle cx="13.5" cy="14.5" r="1.8" fill="#3F5145" />
+              <circle cx="18" cy="14.5" r="1.8" fill="#3F5145" />
+              <circle cx="22.5" cy="14.5" r="1.8" fill="#3F5145" />
+              <path d="M29.5 6.5L30.6 9L33 10.1L30.6 11.2L29.5 13.7L28.4 11.2L26 10.1L28.4 9L29.5 6.5Z" fill="#FFF1B8" stroke="#3F5145" stroke-width="1.2" />
+            </svg>
+            <!-- Mini Frangipani Accent -->
+            <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-pastelPink border border-softWhite flex items-center justify-center text-[10px]" title="Bunga Kamboja">✿</span>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-bold text-lg sm:text-xl text-softWhite tracking-tight">
+              Communication Final Boss
+            </span>
+            <span class="block text-[11px] sm:text-xs font-medium text-butterYellow">
+              Level Up Your Communication Skills!
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1.5">
+          <a href="#video-animasi" class="px-3 py-2 rounded-xl text-sm font-semibold text-softWhite hover:bg-softWhite/20 transition">Video</a>
+          <a href="#ebook-interaktif" class="px-3 py-2 rounded-xl text-sm font-semibold text-softWhite hover:bg-softWhite/20 transition">E-Book</a>
+          <a href="#poster-digital" class="px-3 py-2 rounded-xl text-sm font-semibold text-softWhite hover:bg-softWhite/20 transition">Poster</a>
+          <a href="#game-interaktif" class="px-3 py-2 rounded-xl text-sm font-semibold text-softWhite hover:bg-softWhite/20 transition">Game</a>
+          <a href="#kelas-digital" class="px-3 py-2 rounded-xl text-sm font-semibold text-softWhite hover:bg-softWhite/20 transition">Kelas Digital</a>
+          <a href="#bank-soal" class="px-3 py-2 rounded-xl text-sm font-semibold text-butterYellow bg-darkGreen/30 hover:bg-darkGreen/50 transition">Bank Soal</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="lg:hidden p-2.5 rounded-xl bg-softWhite/20 text-softWhite hover:bg-softWhite/30 transition focus:outline-none focus:ring-2 focus:ring-butterYellow"
+        >
+          <span class="sr-only">Buka menu navigasi</span>
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="lg:hidden hidden pb-4 pt-1 border-t border-softWhite/20">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">
+          <a href="#video-animasi" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-softWhite/15 text-softWhite text-sm font-semibold text-center hover:bg-softWhite/25">🎬 Video Animasi</a>
+          <a href="#ebook-interaktif" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-softWhite/15 text-softWhite text-sm font-semibold text-center hover:bg-softWhite/25">📚 E-Book</a>
+          <a href="#poster-digital" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-softWhite/15 text-softWhite text-sm font-semibold text-center hover:bg-softWhite/25">🖼️ Poster</a>
+          <a href="#game-interaktif" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-softWhite/15 text-softWhite text-sm font-semibold text-center hover:bg-softWhite/25">🎮 Game</a>
+          <a href="#kelas-digital" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-softWhite/15 text-softWhite text-sm font-semibold text-center hover:bg-softWhite/25">🏫 Kelas Digital</a>
+          <a href="#bank-soal" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-butterYellow text-darkGreen text-sm font-bold text-center hover:opacity-95">📝 Bank Soal</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="top">
+
+    <!-- HERO SECTION WITH FRANGIPANI & MASCOT -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-softSage/80 via-softWhite to-softWhite pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-softSage">
+
+      <!-- Decorative Frangipani (Bunga Kamboja) SVGs -->
+      <svg class="hidden sm:block absolute -top-6 -left-6 w-32 h-32 opacity-85 animate-spin-gentle pointer-events-none" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <g transform="translate(60,60)">
+          <path d="M0 -4 C12 -32 34 -34 38 -14 C41 2 22 10 0 -4 Z" fill="#F4C6D0" stroke="#3F5145" stroke-width="1.5" opacity="0.92" />
+          <path d="M0 -4 C12 -32 34 -34 38 -14 C41 2 22 10 0 -4 Z" fill="#FFFEFA" stroke="#3F5145" stroke-width="1.5" transform="rotate(72)" />
+          <path d="M0 -4 C12 -32 34 -34 38 -14 C41 2 22 10 0 -4 Z" fill="#F4C6D0" stroke="#3F5145" stroke-width="1.5" transform="rotate(144)" />
+          <path d="M0 -4 C12 -32 34 -34 38 -14 C41 2 22 10 0 -4 Z" fill="#FFFEFA" stroke="#3F5145" stroke-width="1.5" transform="rotate(216)" />
+          <path d="M0 -4 C12 -32 34 -34 38 -14 C41 2 22 10 0 -4 Z" fill="#F4C6D0" stroke="#3F5145" stroke-width="1.5" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="10" fill="#FFF1B8" stroke="#3F5145" stroke-width="1.5" />
+        </g>
+      </svg>
+
+      <svg class="hidden md:block absolute top-10 right-6 w-28 h-28 animate-float-slow pointer-events-none" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <g transform="translate(60,60)">
+          <path d="M0 -4 C12 -30 32 -32 36 -13 C39 2 21 9 0 -4 Z" fill="#FFFEFA" stroke="#3F5145" stroke-width="1.5" />
+          <path d="M0 -4 C12 -30 32 -32 36 -13 C39 2 21 9 0 -4 Z" fill="#F4C6D0" stroke="#3F5145" stroke-width="1.5" transform="rotate(72)" />
+          <path d="M0 -4 C12 -30 32 -32 36 -13 C39 2 21 9 0 -4 Z" fill="#FFFEFA" stroke="#3F5145" stroke-width="1.5" transform="rotate(144)" />
+          <path d="M0 -4 C12 -30 32 -32 36 -13 C39 2 21 9 0 -4 Z" fill="#F4C6D0" stroke="#3F5145" stroke-width="1.5" transform="rotate(216)" />
+          <path d="M0 -4 C12 -30 32 -32 36 -13 C39 2 21 9 0 -4 Z" fill="#FFFEFA" stroke="#3F5145" stroke-width="1.5" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="9.5" fill="#FFF1B8" stroke="#3F5145" stroke-width="1.5" />
+        </g>
+      </svg>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-butterYellow/90 border border-sage/40 text-darkGreen text-xs sm:text-sm font-semibold mb-4 shadow-sm">
+          <span>✿</span>
+          <span>Portal Pembelajaran Interaktif</span>
+          <span>✿</span>
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-5xl text-darkGreen tracking-tight">
+          Welcome to Communication Final Boss!
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-darkGreen/85 max-w-2xl mx-auto leading-relaxed">
+          Ready to level up your communication skills? Explore, learn, practice, and become a confident communicator!
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SIX LEARNING COMPONENTS (CARDS + EMBEDDED IFRAMES)
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+
+      <!-- -------------------------------------------------------
+           A. VIDEO ANIMASI
+           ------------------------------------------------------- -->
+      <article id="video-animasi" class="media-card rounded-3xl bg-softWhite border-2 border-softSage p-5 sm:p-8 shadow-card relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-softSage">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-butterYellow border border-sage/30 flex items-center justify-center text-2xl shrink-0">
+              🎬
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-softSage text-darkGreen mb-1">
+                Komponen 01 • Video Animasi
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-darkGreen">
+                Video Animasi Pembelajaran Komunikasi
+              </h2>
+              <p class="text-sm sm:text-base text-darkGreen/80 mt-0.5">
+                Tonton animasi interaktif untuk memahami konsep dasar komunikasi efektif, empati, dan cara menyampaikan pendapat dengan jelas.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="toggle-video-resize"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-softSage hover:bg-sage hover:text-softWhite text-darkGreen text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Perbesar Frame
+            </button>
+            <a id="ext-video" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-butterYellow hover:bg-pastelPink text-darkGreen text-xs sm:text-sm font-bold transition shadow-sm">
+              Buka Media ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl overflow-hidden bg-softSage/50 border border-softSage">
+          <div id="embed-container-video" class="relative w-full" style="height: 580px;"></div>
+        </div>
+      </article>
+
+      <!-- -------------------------------------------------------
+           B. E-BOOK INTERAKTIF
+           ------------------------------------------------------- -->
+      <article id="ebook-interaktif" class="media-card rounded-3xl bg-softWhite border-2 border-pastelPink/70 p-5 sm:p-8 shadow-card relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-pastelPink/40">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-pastelPink/60 border border-darkGreen/15 flex items-center justify-center text-2xl shrink-0">
+              📚
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastelPink/50 text-darkGreen mb-1">
+                Komponen 02 • E-Book Interaktif
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-darkGreen">
+                E-Book Interaktif Keterampilan Komunikasi
+              </h2>
+              <p class="text-sm sm:text-base text-darkGreen/80 mt-0.5">
+                Baca panduan lengkap komunikasi asertif, etika berdiskusi, dan studi kasus langsung di dalam halaman ini.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              id="toggle-ebook-view"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-butterYellow hover:bg-sage hover:text-softWhite text-darkGreen text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Mode List Folder
+            </button>
+            <a id="ext-ebook" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-pastelPink/70 hover:bg-darkGreen hover:text-softWhite text-darkGreen text-xs sm:text-sm font-semibold transition">
+              Buka Media ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Baris cepat ganti ke link /preview file tunggal di dalam iframe yang sama -->
+        <div class="mt-4 flex flex-col sm:flex-row gap-2">
+          <input
+            id="ebook-file-url-input"
+            type="url"
+            placeholder="Opsional: tempel link file Google Drive (/view atau /preview) untuk baca langsung di sini..."
+            class="flex-1 px-3.5 py-2 rounded-xl bg-softSage/60 border border-pastelPink text-xs sm:text-sm text-darkGreen focus:outline-none focus:ring-2 focus:ring-sage"
+          />
+          <button
+            id="apply-ebook-file-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-darkGreen text-softWhite text-xs sm:text-sm font-semibold hover:opacity-95 transition cursor-pointer"
+          >
+            Tampilkan File
+          </button>
+        </div>
+
+        <div class="mt-4 rounded-2xl overflow-hidden bg-softSage/50 border border-pastelPink/50">
+          <div id="embed-container-ebook" class="relative w-full" style="height: 580px;"></div>
+        </div>
+      </article>
+
+      <!-- -------------------------------------------------------
+           C. POSTER DIGITAL
+           ------------------------------------------------------- -->
+      <article id="poster-digital" class="media-card rounded-3xl bg-softWhite border-2 border-softSage p-5 sm:p-8 shadow-card relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-softSage">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-butterYellow border border-sage/30 flex items-center justify-center text-2xl shrink-0">
+              🖼️
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-butterYellow text-darkGreen mb-1">
+                Komponen 03 • Poster Digital
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-darkGreen">
+                Poster Digital Ringkasan Komunikasi
+              </h2>
+              <p class="text-sm sm:text-base text-darkGreen/80 mt-0.5">
+                Infografis visual yang merangkum poin penting komunikasi efektif agar mudah diingat sebelum praktik.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="ext-poster" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-butterYellow hover:bg-pastelPink text-darkGreen text-xs sm:text-sm font-bold transition shadow-sm">
+              Buka Poster ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl overflow-hidden bg-softSage/50 border border-softSage">
+          <div id="embed-container-poster" class="relative w-full" style="height: 620px;"></div>
+        </div>
+      </article>
+
+      <!-- -------------------------------------------------------
+           D. GAME INTERAKTIF
+           ------------------------------------------------------- -->
+      <article id="game-interaktif" class="media-card rounded-3xl bg-softWhite border-2 border-pastelPink/70 p-5 sm:p-8 shadow-card relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-pastelPink/40">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-pastelPink/60 border border-darkGreen/15 flex items-center justify-center text-2xl shrink-0">
+              🎮
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastelPink/50 text-darkGreen mb-1">
+                Komponen 04 • Game Interaktif
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-darkGreen">
+                Game Interaktif: Taklukkan Final Boss!
+              </h2>
+              <p class="text-sm sm:text-base text-darkGreen/80 mt-0.5">
+                Belajar sambil bermain! Pilih respons komunikasi terbaik di berbagai situasi dan raih skor tertinggi.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="ext-game" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-pastelPink/70 hover:bg-darkGreen hover:text-softWhite text-darkGreen text-xs sm:text-sm font-semibold transition">
+              Buka Media ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl overflow-hidden bg-softSage/50 border border-pastelPink/50">
+          <div id="embed-container-game" class="relative w-full" style="height: 640px;"></div>
+        </div>
+      </article>
+
+      <!-- -------------------------------------------------------
+           E. KELAS DIGITAL
+           ------------------------------------------------------- -->
+      <article id="kelas-digital" class="media-card rounded-3xl bg-softWhite border-2 border-softSage p-5 sm:p-8 shadow-card relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-softSage">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-softSage border border-sage/50 flex items-center justify-center text-2xl shrink-0">
+              🏫
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-softSage text-darkGreen mb-1">
+                Komponen 05 • Kelas Digital
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-darkGreen">
+                Kelas Digital (LMS) Komunikasi
+              </h2>
+              <p class="text-sm sm:text-base text-darkGreen/80 mt-0.5">
+                Akses modul terstruktur, aktivitas kelas, dan panduan belajar mandiri langsung dari portal pembelajaran.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="ext-lms" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-softSage hover:bg-sage hover:text-softWhite text-darkGreen text-xs sm:text-sm font-semibold transition">
+              Buka Media ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl overflow-hidden bg-softSage/50 border border-softSage">
+          <div id="embed-container-lms" class="relative w-full" style="height: 640px;"></div>
+        </div>
+      </article>
+
+      <!-- -------------------------------------------------------
+           F. BANK SOAL
+           ------------------------------------------------------- -->
+      <article id="bank-soal" class="media-card rounded-3xl bg-softWhite border-2 border-butterYellow p-5 sm:p-8 shadow-card relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-butterYellow">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-butterYellow border border-sage/40 flex items-center justify-center text-2xl shrink-0">
+              📝
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-butterYellow text-darkGreen mb-1">
+                Komponen 06 • Bank Soal & Evaluasi
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-darkGreen">
+                Bank Soal Keterampilan Komunikasi
+              </h2>
+              <p class="text-sm sm:text-base text-darkGreen/80 mt-0.5">
+                Latihan dan evaluasi pemahaman keterampilan komunikasi secara langsung beserta umpan balik, skor, dan hasil akhir.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="ext-banksoal" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-butterYellow hover:bg-pastelPink text-darkGreen text-xs sm:text-sm font-bold transition shadow-sm">
+              Buka Bank Soal ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl overflow-hidden bg-softSage/50 border border-butterYellow">
+          <div id="embed-container-banksoal" class="relative w-full" style="height: 660px;"></div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="relative bg-sage text-softWhite border-t border-softSage mt-8 overflow-hidden">
+    <!-- Decorative Frangipani Accent -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+
+        <!-- About -->
+        <div class="md:col-span-7 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl" aria-hidden="true">✿</span>
+            <h3 class="font-display font-bold text-2xl text-softWhite">
+              Communication Final Boss
+            </h3>
+            <span class="text-xl text-butterYellow" aria-hidden="true">❀</span>
+          </div>
+          <p class="text-sm sm:text-base text-softWhite/95 leading-relaxed max-w-2xl">
+            Communication Final Boss merupakan website pembelajaran digital yang dirancang untuk membantu peserta didik memahami dan mengembangkan keterampilan komunikasi. Melalui berbagai media pembelajaran interaktif, peserta didik diajak untuk meningkatkan kemampuan menyampaikan pendapat, berkomunikasi secara efektif dan asertif, serta membangun hubungan interpersonal yang positif.
+          </p>
+        </div>
+
+        <!-- Contact & Social Links -->
+        <div class="md:col-span-5 space-y-3 bg-darkGreen/25 rounded-2xl p-5 border border-softWhite/20">
+          <h4 class="font-display font-semibold text-lg text-butterYellow">
+            Informasi Kontak
+          </h4>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a
+                href="mailto:communicationfinalboss@gmail.com"
+                class="inline-flex items-center gap-2.5 hover:text-butterYellow transition"
+              >
+                <span class="w-8 h-8 rounded-xl bg-softWhite/15 flex items-center justify-center">✉️</span>
+                <span>communicationfinalboss@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://instagram.com/communication.finalboss"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 hover:text-butterYellow transition"
+              >
+                <span class="w-8 h-8 rounded-xl bg-softWhite/15 flex items-center justify-center">📸</span>
+                <span>@communication.finalboss</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://x.com/communication.finalboss"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 hover:text-butterYellow transition"
+              >
+                <span class="w-8 h-8 rounded-xl bg-softWhite/15 flex items-center justify-center">𝕏</span>
+                <span>@communication.finalboss</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-softWhite/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-softWhite/90">
+        <p>© <span id="copyright-year">2026</span> Communication Final Boss. All rights reserved.</p>
+        <p class="flex items-center gap-1.5">
+          <span class="text-pastelPink">✿</span>
+          <span>Level Up Your Communication Skills!</span>
+          <span class="text-butterYellow">✿</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CONFIGURATION & EMBED CONTROLLER (JAVASCRIPT)
+       ========================================================= -->
+  <script>
+    /**
+     * Konfigurasi terpusat seluruh URL media pembelajaran.
+     * Ubah nilai di bawah ini jika ingin memperbarui tautan embed atau tautan eksternal.
+     */
+    const MEDIA_CONFIG = {
+      video: {
+        embedUrl: 'https://app.lumi.education/api/v1/run/Ct418h/embed',
+        externalUrl: 'https://app.lumi.education/api/v1/run/Ct418h/embed',
+        title: 'Video Animasi Communication Final Boss',
+        allow: 'geolocation *; microphone *; camera *; midi *; encrypted-media *',
+        fallbackLabel: 'Buka Video Animasi',
+      },
+      ebook: {
+        embedUrl: 'https://drive.google.com/embeddedfolderview?id=1uuN-I2Dh96TU09XRzwUJONV30G5WEHON#grid',
+        listEmbedUrl: 'https://drive.google.com/embeddedfolderview?id=1uuN-I2Dh96TU09XRzwUJONV30G5WEHON#list',
+        previewFileUrl: '',
+        externalUrl: 'https://drive.google.com/drive/folders/1uuN-I2Dh96TU09XRzwUJONV30G5WEHON',
+        title: 'E-Book Interaktif Communication Final Boss',
+        allow: 'autoplay; encrypted-media',
+        fallbackLabel: 'Buka E-Book',
+        disableAutoTimeoutFallback: true,
+      },
+      poster: {
+        embedUrl: 'https://cindyzahwamachiato.github.io/POSTER-FIX/',
+        externalUrl: 'https://cindyzahwamachiato.github.io/POSTER-FIX/',
+        title: 'Poster Digital Communication Final Boss',
+        allow: 'autoplay; encrypted-media',
+        fallbackLabel: 'Buka Poster',
+      },
+      game: {
+        embedUrl: 'https://game-communication-final-boss-1.ai.studio',
+        externalUrl: 'https://game-communication-final-boss-1.ai.studio',
+        title: 'Game Interaktif Communication Final Boss',
+        allow: 'autoplay; fullscreen; gamepad; microphone; encrypted-media',
+        fallbackLabel: 'Buka Game',
+      },
+      lms: {
+        embedUrl: 'https://cindyzahwamachiato.github.io/LMS-FIXX/',
+        externalUrl: 'https://cindyzahwamachiato.github.io/LMS-FIXX/',
+        title: 'Kelas Digital Communication Final Boss',
+        allow: 'autoplay; encrypted-media',
+        fallbackLabel: 'Buka Kelas Digital',
+      },
+      banksoal: {
+        embedUrl: 'https://cindyzahwamachiato.github.io/BANK-SOAL/',
+        externalUrl: 'https://cindyzahwamachiato.github.io/BANK-SOAL/',
+        title: 'Bank Soal Communication Final Boss',
+        allow: 'autoplay; encrypted-media',
+        fallbackLabel: 'Buka Bank Soal',
+      },
+    };
+
+    // Tips komunikasi interaktif untuk peserta didik
+    const COMMUNICATION_TIPS = [
+      '"Hai! Yuk mulai dari Video Animasi lalu uji keberanianmu di Game & Bank Soal!"',
+      '"Tips Asertif: Gunakan kalimat \'Aku merasa...\' saat menyampaikan pendapat tanpa menyalahkan orang lain."',
+      '"Mendengarkan aktif bukan cuma diam—beri kontak mata, anggukan, dan parafrase inti pesannya!"',
+      '"Grogi saat presentasi? Tarik napas 4 detik, jeda sebentar, lalu mulai dengan salam yang hangat."',
+    ];
+
+    /**
+     * Membuat iframe responsif beserta panel fallback jika situs sumber menolak embed
+     * atau gagal dimuat.
+     */
+    function renderMediaEmbed(containerId, externalLinkId, config) {
+      const container = document.getElementById(containerId);
+      const extLink = document.getElementById(externalLinkId);
+
+      if (extLink) {
+        extLink.href = config.externalUrl;
+      }
+      if (!container) return;
+
+      try {
+        container.innerHTML = '';
+
+        const iframe = document.createElement('iframe');
+        iframe.src = config.embedUrl;
+        iframe.title = config.title;
+        iframe.loading = 'lazy';
+        iframe.allowFullscreen = true;
+        iframe.setAttribute('allowfullscreen', 'allowfullscreen');
+        iframe.setAttribute('frameborder', '0');
+        if (config.allow) {
+          iframe.setAttribute('allow', config.allow);
+        }
+        iframe.className = 'embed-frame h-full rounded-2xl bg-softWhite';
+
+        // Tombol & pesan alternatif di pojok bawah / saat error
+        const fallbackBox = document.createElement('div');
+        fallbackBox.className =
+          'hidden absolute inset-0 bg-softSage/95 flex flex-col items-center justify-center p-6 text-center rounded-2xl';
+        fallbackBox.innerHTML = `
+          <div class="max-w-md space-y-3">
+            <p class="text-2xl">✿</p>
+            <h3 class="font-display font-bold text-lg text-darkGreen">Konten Eksternal Membutuhkan Tab Baru</h3>
+            <p class="text-sm text-darkGreen/80">
+              Jika tampilan embed tidak muncul atau dibatasi oleh situs sumber, silakan buka media secara langsung.
+            </p>
+            <a
+              href="${config.externalUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-darkGreen text-softWhite text-sm font-semibold hover:opacity-95 transition"
+            >
+              ${config.fallbackLabel} ↗
+            </a>
+          </div>
+        `;
+
+        // Jika iframe gagal memuat dalam batas waktu tertentu (misal X-Frame-Options/CSP)
+        let loaded = false;
+        iframe.addEventListener('load', () => {
+          loaded = true;
+        });
+        iframe.addEventListener('error', () => {
+          fallbackBox.classList.remove('hidden');
+          fallbackBox.classList.add('flex');
+        });
+
+        container.appendChild(iframe);
+        container.appendChild(fallbackBox);
+
+        // Bar bantuan kecil di bawah iframe untuk akses cepat jika dibutuhkan
+        const helperBar = document.createElement('div');
+        helperBar.className =
+          'mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-darkGreen/75';
+        helperBar.innerHTML = `
+          <span>Tip: Jika layar terasa sempit di ponsel, gunakan tombol buka tab baru.</span>
+          <a href="${config.externalUrl}" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-darkGreen">
+            ${config.fallbackLabel} di tab baru
+          </a>
+        `;
+        container.parentElement.appendChild(helperBar);
+
+        // Cadangan deteksi timeout untuk folder Drive atau situs yang memblokir frame
+        if (!config.disableAutoTimeoutFallback) {
+          setTimeout(() => {
+            if (!loaded && config.embedUrl.includes('drive.google.com/drive/folders')) {
+              fallbackBox.classList.remove('hidden');
+              fallbackBox.classList.add('flex');
+            }
+          }, 4500);
+        }
+      } catch (err) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center p-6 text-center">
+            <p class="text-sm font-semibold text-darkGreen mb-3">Gagal memuat media embed.</p>
+            <a href="${config.externalUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-darkGreen text-softWhite text-sm font-semibold">
+              ${config.fallbackLabel} ↗
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    // Inisialisasi seluruh media embed
+    renderMediaEmbed('embed-container-video', 'ext-video', MEDIA_CONFIG.video);
+    renderMediaEmbed('embed-container-ebook', 'ext-ebook', MEDIA_CONFIG.ebook);
+    renderMediaEmbed('embed-container-poster', 'ext-poster', MEDIA_CONFIG.poster);
+    renderMediaEmbed('embed-container-game', 'ext-game', MEDIA_CONFIG.game);
+    renderMediaEmbed('embed-container-lms', 'ext-lms', MEDIA_CONFIG.lms);
+    renderMediaEmbed('embed-container-banksoal', 'ext-banksoal', MEDIA_CONFIG.banksoal);
+
+    // Toggle tampilan Grid / List untuk E-Book di halaman yang sama
+    let ebookGridMode = true;
+    const toggleEbookViewBtn = document.getElementById('toggle-ebook-view');
+    toggleEbookViewBtn?.addEventListener('click', () => {
+      ebookGridMode = !ebookGridMode;
+      const nextUrl = ebookGridMode ? MEDIA_CONFIG.ebook.embedUrl : MEDIA_CONFIG.ebook.listEmbedUrl;
+      toggleEbookViewBtn.textContent = ebookGridMode ? 'Mode List Folder' : 'Mode Grid Folder';
+
+      const ebookContainer = document.getElementById('embed-container-ebook');
+      if (ebookContainer) {
+        ebookContainer.parentElement.querySelectorAll('.mt-2').forEach((el) => el.remove());
+      }
+      renderMediaEmbed('embed-container-ebook', 'ext-ebook', {
+        ...MEDIA_CONFIG.ebook,
+        embedUrl: nextUrl,
+      });
+    });
+
+    // Ubah iframe E-Book ke /preview file Google Drive di halaman yang sama
+    const ebookInput = document.getElementById('ebook-file-url-input');
+    const applyEbookFileBtn = document.getElementById('apply-ebook-file-btn');
+    function loadEbookUrlInFrame(url) {
+      const ebookContainer = document.getElementById('embed-container-ebook');
+      if (ebookContainer) {
+        ebookContainer.parentElement.querySelectorAll('.mt-2').forEach((el) => el.remove());
+      }
+      renderMediaEmbed('embed-container-ebook', 'ext-ebook', {
+        ...MEDIA_CONFIG.ebook,
+        embedUrl: url,
+      });
+    }
+
+    applyEbookFileBtn?.addEventListener('click', () => {
+      const raw = (ebookInput?.value || '').trim();
+      if (!raw) {
+        loadEbookUrlInFrame(ebookGridMode ? MEDIA_CONFIG.ebook.embedUrl : MEDIA_CONFIG.ebook.listEmbedUrl);
+        return;
+      }
+
+      const match = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const previewUrl = match
+        ? `https://drive.google.com/file/d/${match[1]}/preview`
+        : raw.replace(/\/view(\?.*)?$/, '/preview');
+
+      MEDIA_CONFIG.ebook.previewFileUrl = previewUrl;
+      loadEbookUrlInFrame(previewUrl);
+    });
+
+    if (MEDIA_CONFIG.ebook.previewFileUrl) {
+      loadEbookUrlInFrame(MEDIA_CONFIG.ebook.previewFileUrl);
+    }
+
+    // Toggle ukuran frame Video Animasi
+    const videoContainer = document.getElementById('embed-container-video');
+    document.getElementById('toggle-video-resize')?.addEventListener('click', (e) => {
+      if (!videoContainer) return;
+      const expanded = videoContainer.style.height === '780px';
+      videoContainer.style.height = expanded ? '580px' : '780px';
+      e.currentTarget.textContent = expanded ? 'Perbesar Frame' : 'Ukuran Normal';
+    });
+
+    // Navigasi mobile toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn?.addEventListener('click', () => {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu?.classList.toggle('hidden');
+      menuIconOpen?.classList.toggle('hidden');
+      menuIconClose?.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu?.classList.add('hidden');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+        menuIconOpen?.classList.remove('hidden');
+        menuIconClose?.classList.add('hidden');
+      });
+    });
+
+    // Tahun copyright otomatis
+    const yearEl = document.getElementById('copyright-year');
+    if (yearEl) {
+      yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+    }
+  </script>
+
+  <!-- Skrip resmi H5P/Lumi Resizer -->
+  <script src="https://app.lumi.education/api/v1/h5p/core/js/h5p-resizer.js?v=2" charset="UTF-8"></script>
+</body>
+</html>
